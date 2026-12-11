@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -17,7 +18,7 @@ import type {
   VerificationStatus,
 } from "@/types/database";
 
-export async function requireAdminContext() {
+export const requireAdminContext = cache(async function requireAdminContext() {
   const supabase = await createClient();
   const { user, profile: initialProfile } = await getCurrentUserProfile(supabase);
 
@@ -41,7 +42,7 @@ export async function requireAdminContext() {
 
   const locale = await getRequestLocale(profile.preferred_lang);
   return { supabase, user, profile: profile as UserProfile, locale };
-}
+});
 
 export async function getAdminOverviewData() {
   const { supabase, profile, locale } = await requireAdminContext();

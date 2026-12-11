@@ -18,6 +18,32 @@ function getRoleHome(
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
+  const pathname = request.nextUrl.pathname;
+  const isProtected =
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/pending-verification");
+  const isAuthPage = pathname === "/login" || pathname === "/register";
+
+  // Public routes (/, /explore, /zones, etc.) do not require auth round-trips
+  if (!isProtected && !isAuthPage) {
+    return supabaseResponse;
+  }
+
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-"));
+
+  // Unauthenticated visitor with no Supabase session cookie
+  if (!hasAuthCookie) {
+    if (isProtected) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/login";
+      loginUrl.searchParams.set("next", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+    return supabaseResponse;
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -45,12 +71,6 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const pathname = request.nextUrl.pathname;
-  const isProtected =
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/pending-verification");
-  const isAuthPage = pathname === "/login" || pathname === "/register";
 
   if (!user && isProtected) {
     const loginUrl = request.nextUrl.clone();
