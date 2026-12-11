@@ -127,7 +127,7 @@ describe("APONYA Phase 1 — Live Supabase Schema, RLS, RPC & Concurrency", () =
         display_name: `${prefix}_${ts}`,
         masked_name: `${prefix.slice(0, 4)} T.`,
         verification_status: verificationStatus,
-        primary_zone_id: "zone_01",
+        primary_zone_id: role === "admin" ? null : "zone_01",
       });
       expect(profErr).toBeNull();
 

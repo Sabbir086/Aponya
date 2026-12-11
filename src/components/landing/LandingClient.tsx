@@ -47,13 +47,13 @@ const CATEGORY_META: Array<{
   id: HelpCategory;
   icon: React.ReactNode;
 }> = [
-  { id: "food_support", icon: <BowlFood size={22} weight="duotone" /> },
-  { id: "education", icon: <BookOpen size={22} weight="duotone" /> },
-  { id: "clothing", icon: <TShirt size={22} weight="duotone" /> },
-  { id: "medical_assistance", icon: <FirstAidKit size={22} weight="duotone" /> },
-  { id: "emergency_essentials", icon: <Package size={22} weight="duotone" /> },
-  { id: "other", icon: <Heartbeat size={22} weight="duotone" /> },
-];
+    { id: "food_support", icon: <BowlFood size={22} weight="duotone" /> },
+    { id: "education", icon: <BookOpen size={22} weight="duotone" /> },
+    { id: "clothing", icon: <TShirt size={22} weight="duotone" /> },
+    { id: "medical_assistance", icon: <FirstAidKit size={22} weight="duotone" /> },
+    { id: "emergency_essentials", icon: <Package size={22} weight="duotone" /> },
+    { id: "other", icon: <Heartbeat size={22} weight="duotone" /> },
+  ];
 
 export function LandingClient({
   data,
@@ -92,49 +92,49 @@ export function LandingClient({
   const steps =
     locale === "bn"
       ? [
-          {
-            num: "০১",
-            title: "অনুরোধ বা প্রতিবেদন জমা",
-            desc: "নাগরিকরা ব্যক্তিগত সহায়তা অনুরোধ বা এলাকার কমিউনিটি প্রয়োজন প্রতিবেদন জমা দেন। ব্যক্তিগত যোগাযোগ গোপন থাকে।",
-          },
-          {
-            num: "০২",
-            title: "অ্যাডমিন যাচাই ও অনুমোদন",
-            desc: "প্রকাশের আগে প্রতিটি অনুরোধ অ্যাডমিন দ্বারা যাচাই ও অনুমোদিত হয়, যাতে প্রকৃত প্রয়োজনগুলো অগ্রাধিকার পায়।",
-          },
-          {
-            num: "০৩",
-            title: "যাচাইকৃত স্বেচ্ছাসেবক ও সংস্থা",
-            desc: "কেবল অ্যাডমিন-যাচাইকৃত স্বেচ্ছাসেবক ও সংস্থাই সহায়তার প্রস্তাব দিতে বা কর্মসূচি প্রকাশ করতে পারেন।",
-          },
-          {
-            num: "০৪",
-            title: "সম্মতি ও নিরাপদ যোগাযোগ",
-            desc: "নাগরিক প্রস্তাব গ্রহণ করলে কেবল তখনই দুজনের যোগাযোগের তথ্য উন্মুক্ত হয় এবং সহায়তা সম্পন্ন হয়।",
-          },
-        ]
+        {
+          num: "০১",
+          title: "অনুরোধ বা প্রতিবেদন জমা",
+          desc: "নাগরিকরা ব্যক্তিগত সহায়তা অনুরোধ বা এলাকার কমিউনিটি প্রয়োজন প্রতিবেদন জমা দেন। ব্যক্তিগত যোগাযোগ গোপন থাকে।",
+        },
+        {
+          num: "০২",
+          title: "অ্যাডমিন যাচাই ও অনুমোদন",
+          desc: "প্রকাশের আগে প্রতিটি অনুরোধ অ্যাডমিন দ্বারা যাচাই ও অনুমোদিত হয়, যাতে প্রকৃত প্রয়োজনগুলো অগ্রাধিকার পায়।",
+        },
+        {
+          num: "০৩",
+          title: "যাচাইকৃত স্বেচ্ছাসেবক ও সংস্থা",
+          desc: "কেবল অ্যাডমিন-যাচাইকৃত স্বেচ্ছাসেবক ও সংস্থাই সহায়তার প্রস্তাব দিতে বা কর্মসূচি প্রকাশ করতে পারেন।",
+        },
+        {
+          num: "০৪",
+          title: "সম্মতি ও নিরাপদ যোগাযোগ",
+          desc: "নাগরিক প্রস্তাব গ্রহণ করলে কেবল তখনই দুজনের যোগাযোগের তথ্য উন্মুক্ত হয় এবং সহায়তা সম্পন্ন হয়।",
+        },
+      ]
       : [
-          {
-            num: "01",
-            title: "Submit Request or Report",
-            desc: "Citizens submit Individual Help Requests or Community Need Reports while keeping personal contacts private.",
-          },
-          {
-            num: "02",
-            title: "Admin Moderation",
-            desc: "Every request is reviewed and approved by an Admin before public publication to ensure authenticity.",
-          },
-          {
-            num: "03",
-            title: "Verified Responders Match",
-            desc: "Only manually verified Volunteers and Organizations can submit support offers or publish Aid Programs.",
-          },
-          {
-            num: "04",
-            title: "Accept & Coordinate Safely",
-            desc: "Contact details unlock only after the Citizen accepts a support offer, and revoke once fulfilled.",
-          },
-        ];
+        {
+          num: "01",
+          title: "Submit Request or Report",
+          desc: "Citizens submit Individual Help Requests or Community Need Reports while keeping personal contacts private.",
+        },
+        {
+          num: "02",
+          title: "Admin Moderation",
+          desc: "Every request is reviewed and approved by an Admin before public publication to ensure authenticity.",
+        },
+        {
+          num: "03",
+          title: "Verified Responders Match",
+          desc: "Only manually verified Volunteers and Organizations can submit support offers or publish Aid Programs.",
+        },
+        {
+          num: "04",
+          title: "Accept & Coordinate Safely",
+          desc: "Contact details unlock only after the Citizen accepts a support offer, and revoke once fulfilled.",
+        },
+      ];
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
@@ -142,137 +142,150 @@ export function LandingClient({
 
       <main>
         {/* 2. Cinematic Editorial Hero */}
-        <section className="mx-auto flex max-w-7xl flex-col justify-center px-4 py-8 sm:px-6 md:py-12 lg:min-h-[calc(100svh-4.5rem)] lg:py-10">
-          <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-16">
-            <div className="flex flex-col items-start">
-              <Badge tone="sage" icon={<ShieldCheck size={14} weight="fill" />}>
-                {locale === "bn"
-                  ? "ঢাকার ৮টি কর্মাঞ্চল • নিরাপদ ও যাচাইকৃত"
-                  : "8 Dhaka Operational Zones • Moderated & Verified"}
-              </Badge>
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#F7EBD3]/45 via-canvas to-canvas">
+          <div className="mx-auto flex max-w-7xl flex-col justify-center px-4 py-8 sm:px-6 md:py-12 lg:min-h-[calc(100svh-4.5rem)] lg:py-10">
+            <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 xl:gap-14">
+              <div className="flex flex-col items-start">
+                <Badge tone="sage" icon={<ShieldCheck size={14} weight="fill" />}>
+                  {locale === "bn"
+                    ? "ঢাকার মানুষের জন্য একটি কমিউনিটি সহায়তা প্ল্যাটফর্ম"
+                    : "A Community Support Platform for Dhaka"}
+                </Badge>
 
-              <h1 className="mt-5 font-heading text-3xl font-bold leading-tight text-ink sm:text-5xl sm:leading-[1.18] lg:text-[3.15rem]">
-                {locale === "bn"
-                  ? "মানুষের প্রয়োজনে, সমাজের সম্মিলিত হাত"
-                  : "Connecting Dhaka communities for dignified, coordinated aid"}
-              </h1>
+                <h1 className="mt-5 font-heading text-3xl font-bold leading-[1.18] tracking-tight text-ink sm:text-5xl sm:leading-[1.16] lg:text-[3.25rem]">
+                  {locale === "bn"
+                    ? "মানুষের প্রয়োজনে, সমাজের সম্মিলিত হাত"
+                    : "Connecting Dhaka communities for dignified, coordinated aid"}
+                </h1>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                {locale === "bn"
-                  ? "আপন্যা নাগরিক, স্বেচ্ছাসেবক, এনজিও, সরকারি ও কমিউনিটি সংস্থাকে এক প্ল্যাটফর্মে যুক্ত করে—যাতে সহায়তা পৌঁছায় সঠিক সময়ে, পূর্ণ গোপনীয়তা ও মর্যাদার সাথে।"
-                  : "APONYA connects citizens, verified volunteers, NGOs, government bodies, and community groups to coordinate local aid transparently while protecting personal privacy."}
-              </p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                  {locale === "bn"
+                    ? "আপন্যা নাগরিক, স্বেচ্ছাসেবক, এনজিও, সরকারি ও কমিউনিটি সংস্থাকে এক প্ল্যাটফর্মে যুক্ত করে—যাতে সহায়তা পৌঁছায় সঠিক সময়ে, পূর্ণ গোপনীয়তা ও মর্যাদার সাথে।"
+                    : "APONYA connects citizens, verified volunteers, NGOs, government bodies, and community groups to coordinate local aid transparently while protecting personal privacy."}
+                </p>
 
-              <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                <Link href="/register?role=citizen" prefetch={false}>
-                  <Button variant="primary" size="lg" className="w-full sm:w-auto">
-                    <span>
-                      {locale === "bn" ? "সহায়তা চান" : "Request Support"}
-                    </span>
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Button>
-                </Link>
-                <Link href="/register?role=volunteer" prefetch={false}>
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                  <Link href="/register?role=citizen" prefetch={false}>
+                    <Button variant="primary" size="lg" className="w-full sm:w-auto">
+                      <span>
+                        {locale === "bn" ? "সহায়তা চান" : "Request Support"}
+                      </span>
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </Button>
+                  </Link>
+                  <Link href="/register?role=volunteer" prefetch={false}>
+                    <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                      {locale === "bn"
+                        ? "স্বেচ্ছাসেবক হিসেবে যুক্ত হন"
+                        : "Join as Volunteer"}
+                    </Button>
+                  </Link>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CheckCircle size={15} weight="fill" className="text-moss" aria-hidden="true" />
+                    {locale === "bn" ? "১০০% বিনামূল্যে" : "100% Free Civic Platform"}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <LockKey size={15} weight="fill" className="text-moss" aria-hidden="true" />
                     {locale === "bn"
-                      ? "স্বেচ্ছাসেবক হিসেবে যুক্ত হোন"
-                      : "Join as Volunteer"}
-                  </Button>
-                </Link>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-ink-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle size={15} weight="fill" className="text-moss" aria-hidden="true" />
-                  {locale === "bn" ? "১০০% বিনামূল্যে" : "100% Free Civic Platform"}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <LockKey size={15} weight="fill" className="text-moss" aria-hidden="true" />
-                  {locale === "bn"
-                    ? "প্রস্তাব গ্রহণের আগে নম্বর গোপন"
-                    : "Contact Hidden Until Accepted"}
-                </span>
-              </div>
-            </div>
-
-            <div className="relative overflow-hidden rounded-3xl border border-sand bg-surface p-3 shadow-(--shadow-card)">
-              {hasHeroImage ? (
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sand-soft lg:aspect-[5/4]">
-                  <Image
-                    src="/images/hero-community.jpg"
-                    alt={
-                      locale === "bn"
-                        ? "ঢাকার কমিউনিটি সদস্য ও স্বেচ্ছাসেবকদের পারস্পরিক সহায়তা"
-                        : "Dhaka community members and volunteers coordinating support"
-                    }
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
-                  />
+                      ? "প্রস্তাব গ্রহণের আগে নম্বর গোপন"
+                      : "Contact Hidden Until Accepted"}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin size={15} weight="fill" className="text-moss" aria-hidden="true" />
+                    {locale === "bn" ? "ঢাকার ৮ অঞ্চল জুড়ে" : "Across 8 Dhaka Zones"}
+                  </span>
                 </div>
-              ) : (
-                <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-sand-soft p-8 text-center lg:aspect-[5/4]">
-                  <HandHeart size={64} weight="duotone" className="text-moss" aria-hidden="true" />
-                </div>
-              )}
-              <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs text-ink-muted">
-                <span>
-                  {locale === "bn"
-                    ? "স্বচ্ছ ম্যাচিং • অ্যাডমিন অনুমোদিত অনুরোধ"
-                    : "Transparent Matching • Admin-Approved Requests"}
-                </span>
-                <Link
-                  href="/explore"
-                  prefetch={false}
-                  className="font-semibold text-moss hover:underline"
-                >
-                  {dict.nav.explore} →
-                </Link>
               </div>
-            </div>
-          </div>
 
-          {/* Grounded Editorial Pillar Strip to anchor first-screen composition */}
-          <div className="mt-8 grid gap-4 border-t border-sand pt-6 sm:grid-cols-3 lg:mt-10">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sand bg-surface text-moss">
-                <HandHeart size={20} weight="duotone" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-ink">
-                  {locale === "bn" ? "ব্যক্তিগত সহায়তা অনুরোধ" : "Individual Help Requests"}
-                </p>
-                <p className="text-xs text-ink-muted">
-                  {locale === "bn" ? "অ্যাডমিন যাচাইয়ের পর প্রকাশিত" : "Published after Admin review"}
-                </p>
+              <div className="aponya-hero-float relative overflow-hidden rounded-3xl border border-sand bg-surface p-3 shadow-(--shadow-card)">
+                {hasHeroImage ? (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-sand-soft">
+                    <Image
+                      src="/images/hero-community.webp"
+                      alt={
+                        locale === "bn"
+                          ? "ঢাকার কমিউনিটি সদস্য ও স্বেচ্ছাসেবকদের পারস্পরিক সহায়তা"
+                          : "Dhaka community members and volunteers coordinating support"
+                      }
+                      width={1152}
+                      height={864}
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-sand-soft p-8 text-center">
+                    <HandHeart size={64} weight="duotone" className="text-moss" aria-hidden="true" />
+                  </div>
+                )}
+                <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs text-ink-muted">
+                  <span>
+                    {locale === "bn"
+                      ? "স্বচ্ছ ম্যাচিং • অ্যাডমিন অনুমোদিত অনুরোধ"
+                      : "Transparent Matching • Admin-Approved Requests"}
+                  </span>
+                  <Link
+                    href="/explore"
+                    prefetch={false}
+                    className="font-semibold text-moss hover:underline"
+                  >
+                    {dict.nav.explore} →
+                  </Link>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sand bg-surface text-moss">
-                <MapPin size={20} weight="duotone" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-ink">
-                  {locale === "bn" ? "কমিউনিটি প্রয়োজন প্রতিবেদন" : "Community Need Reports"}
-                </p>
-                <p className="text-xs text-ink-muted">
-                  {locale === "bn" ? "ঢাকার ৮টি অঞ্চলভিত্তিক সমন্বয়" : "Coordinated across 8 Dhaka zones"}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sand bg-surface text-moss">
-                <Buildings size={20} weight="duotone" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-ink">
-                  {locale === "bn" ? "সংস্থার সহায়তা কর্মসূচি" : "Organization Aid Programs"}
-                </p>
-                <p className="text-xs text-ink-muted">
-                  {locale === "bn" ? "যাচাইকৃত এনজিও, সরকারি ও স্থানীয় সংস্থা" : "Verified NGOs, govt & community"}
-                </p>
-              </div>
+
+            {/* Grounded Editorial Pillar Strip (subtle border-t, not a loud white box) */}
+            <div className="mt-8 grid gap-4 border-t border-sand pt-6 sm:grid-cols-3 lg:mt-10">
+                <div className="flex items-center gap-3.5 sm:pr-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-sage-soft/45 text-moss">
+                    <HandHeart size={22} weight="duotone" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-heading text-sm font-bold text-ink">
+                      {locale === "bn" ? "ব্যক্তিগত সহায়তা অনুরোধ" : "Individual Help Requests"}
+                    </p>
+                    <p className="text-xs text-ink-muted">
+                      {locale === "bn"
+                        ? "অ্যাডমিন যাচাইয়ের পর প্রকাশিত হয়"
+                        : "Published after Admin review"}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3.5 sm:px-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-sage-soft/45 text-moss">
+                    <MapPin size={22} weight="duotone" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-heading text-sm font-bold text-ink">
+                      {locale === "bn" ? "কমিউনিটি প্রয়োজন প্রতিবেদন" : "Community Need Reports"}
+                    </p>
+                    <p className="text-xs text-ink-muted">
+                      {locale === "bn"
+                        ? "এলাকার যৌথ প্রয়োজন সহজে জানান"
+                        : "Report local collective needs"}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3.5 sm:pl-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-sage-soft/45 text-moss">
+                    <Buildings size={22} weight="duotone" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-heading text-sm font-bold text-ink">
+                      {locale === "bn" ? "সংস্থার সহায়তা কর্মসূচি" : "Organization Aid Programs"}
+                    </p>
+                    <p className="text-xs text-ink-muted">
+                      {locale === "bn"
+                        ? "এনজিও, সরকারি ও স্থানীয় উদ্যোগ"
+                        : "Verified NGOs, govt & community"}
+                    </p>
+                  </div>
+                </div>
             </div>
           </div>
         </section>
@@ -342,18 +355,16 @@ export function LandingClient({
                     setSelectedCategory(isSelected ? "all" : cat.id)
                   }
                   aria-pressed={isSelected}
-                  className={`group aponya-card-interactive flex min-h-[112px] cursor-pointer flex-col items-start justify-between rounded-2xl border p-4 text-left ${
-                    isSelected
-                      ? "border-moss bg-moss text-canvas"
-                      : "border-sand bg-surface text-ink"
-                  }`}
+                  className={`group aponya-card-interactive flex min-h-[112px] cursor-pointer flex-col items-start justify-between rounded-2xl border p-4 text-left ${isSelected
+                    ? "border-moss bg-moss text-canvas"
+                    : "border-sand bg-surface text-ink"
+                    }`}
                 >
                   <span
-                    className={`aponya-icon-box inline-flex h-10 w-10 items-center justify-center rounded-xl ${
-                      isSelected
-                        ? "bg-canvas/15 text-canvas"
-                        : "bg-sand-soft text-moss"
-                    }`}
+                    className={`aponya-icon-box inline-flex h-10 w-10 items-center justify-center rounded-xl ${isSelected
+                      ? "bg-canvas/15 text-canvas"
+                      : "bg-sand-soft text-moss"
+                      }`}
                     aria-hidden="true"
                   >
                     {cat.icon}
@@ -443,8 +454,8 @@ export function LandingClient({
                     req.urgency === "critical"
                       ? "critical"
                       : req.urgency === "high"
-                      ? "warning"
-                      : "sage";
+                        ? "warning"
+                        : "sage";
                   return (
                     <ScrollReveal key={req.id} delayMs={i * 60}>
                       <Card interactive className="flex h-full flex-col justify-between">
@@ -496,20 +507,26 @@ export function LandingClient({
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+              <Badge tone="sage" icon={<MapPin size={14} weight="fill" />}>
+                {locale === "bn" ? "ঢাকার ৮ অঞ্চল" : "8 Operational Zones"}
+              </Badge>
+              <h2 className="mt-3 font-heading text-2xl font-bold text-ink sm:text-3xl">
                 {locale === "bn"
-                  ? "ঢাকার ৮টি আপন্যা কর্মাঞ্চল"
-                  : "Dhaka's 8 Aponya Operational Zones"}
+                  ? "আপনার অঞ্চল, আপনার মানুষ"
+                  : "Your Zone, Your Community"}
               </h2>
-              <p className="mt-2 text-sm text-ink-muted">
+              <p className="mt-2 max-w-2xl text-sm text-ink-muted">
                 {locale === "bn"
-                  ? "অঞ্চল নির্বাচন করে স্থানীয় সক্রিয় অনুরোধ ফিল্টার করুন।"
-                  : "Select an operational zone to filter active local requests."}
+                  ? "ঢাকা শহরের ৮টি অভ্যন্তরীণ আপন্যা কর্মাঞ্চলে স্থানীয় প্রয়োজন ও সহায়তা কার্যক্রম খুঁজুন (এগুলো DNCC/DSCC-এর সরকারি সীমানা নয়)।"
+                  : "Explore local needs and initiatives across Dhaka's 8 internal Aponya operational zones (not official DNCC/DSCC boundaries)."}
               </p>
             </div>
             <Link href="/zones" prefetch={false}>
-              <Button variant="outline" size="sm">
-                {locale === "bn" ? "সব অঞ্চল বিস্তারিত" : "Zone Details"}
+              <Button variant="primary" size="sm">
+                <span>
+                  {locale === "bn" ? "অঞ্চলগুলো দেখুন" : "Explore Zones"}
+                </span>
+                <ArrowRight size={16} aria-hidden="true" />
               </Button>
             </Link>
           </div>
@@ -618,7 +635,7 @@ export function LandingClient({
             <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
               {locale === "bn" ? "নিরাপত্তা ও আস্থার অঙ্গীকার" : "Trust, Moderation & Privacy"}
             </h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               <Card className="bg-canvas">
                 <ShieldCheck size={28} weight="duotone" className="text-moss" aria-hidden="true" />
                 <CardTitle className="mt-3">
@@ -628,6 +645,17 @@ export function LandingClient({
                   {locale === "bn"
                     ? "প্রতিটি ব্যক্তিগত অনুরোধ ও কমিউনিটি প্রতিবেদন অ্যাডমিন যাচাইয়ের পরই প্রকাশিত হয়।"
                     : "No Help Request or Community Need Report becomes public without Admin review and approval."}
+                </CardContent>
+              </Card>
+              <Card className="bg-canvas">
+                <UsersThree size={28} weight="duotone" className="text-moss" aria-hidden="true" />
+                <CardTitle className="mt-3">
+                  {locale === "bn" ? "যাচাইকৃত স্বেচ্ছাসেবক ও সংস্থা" : "Verified Responders"}
+                </CardTitle>
+                <CardContent className="mt-2">
+                  {locale === "bn"
+                    ? "অ্যাডমিন ম্যানুয়ালি যাচাই করার পরেই স্বেচ্ছাসেবক ও সংস্থা সহায়তায় অংশ নিতে পারেন।"
+                    : "Volunteers and Organizations undergo manual Admin verification before assisting."}
                 </CardContent>
               </Card>
               <Card className="bg-canvas">
@@ -644,7 +672,7 @@ export function LandingClient({
               <Card className="bg-canvas">
                 <CheckCircle size={28} weight="duotone" className="text-moss" aria-hidden="true" />
                 <CardTitle className="mt-3">
-                  {locale === "bn" ? "স্বচ্ছ ও নির্ধারিত ম্যাচিং" : "Deterministic Matching"}
+                  {locale === "bn" ? "স্বচ্ছ ও নির্ধারিত ম্যাচিং" : "Transparent Workflows"}
                 </CardTitle>
                 <CardContent className="mt-2">
                   {locale === "bn"

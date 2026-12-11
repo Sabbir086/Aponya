@@ -74,6 +74,11 @@ export async function getAdminOverviewData() {
       citizensCount: allProfiles.filter((p) => p.role === "citizen").length,
       volunteersCount: allProfiles.filter((p) => p.role === "volunteer").length,
       orgsCount: allProfiles.filter((p) => p.role === "organization").length,
+      verifiedOrgsCount: allProfiles.filter(
+        (p) =>
+          p.role === "organization" && p.verification_status === "verified"
+      ).length,
+      adminsCount: allProfiles.filter((p) => p.role === "admin").length,
       pendingRequests: allRequests.filter((r) => r.status === "pending_review")
         .length,
       fulfilledRequests: allRequests.filter((r) => r.status === "fulfilled")

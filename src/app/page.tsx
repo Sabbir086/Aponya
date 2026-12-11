@@ -9,7 +9,7 @@ async function LandingContent() {
   const data = await getLandingPageData();
   const heroPath = path.resolve(
     process.cwd(),
-    "public/images/hero-community.jpg"
+    "public/images/hero-community.webp"
   );
   const hasHeroImage = fs.existsSync(heroPath);
 

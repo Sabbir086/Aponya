@@ -15,6 +15,7 @@ import {
   Megaphone,
   ShieldCheck,
   SignOut,
+  UserCircle,
   Users,
   UsersThree,
 } from "@phosphor-icons/react";
@@ -171,10 +172,10 @@ export function AdminShell({
                 href={item.href}
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                className={`flex min-h-[40px] items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? "bg-moss text-canvas shadow-xs"
-                    : "text-ink hover:bg-sand-soft"
+                    : "text-ink hover:bg-sand-soft/75"
                 }`}
               >
                 {item.icon}
@@ -185,13 +186,13 @@ export function AdminShell({
         </nav>
       </div>
 
-      <form action={signOutAction} className="border-t border-sand pt-3">
+      <form action={signOutAction} className="pt-2">
         <button
           type="submit"
-          className="flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-[#991B1B] transition-colors hover:bg-[#FEE2E2]"
+          className="flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-xl border border-sand bg-canvas px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-[#FECACA] hover:bg-[#FEE2E2] hover:text-[#991B1B]"
         >
           <SignOut size={18} aria-hidden="true" />
-          <span>{locale === "bn" ? "লগআউট করুন" : "Sign Out"}</span>
+          <span>{locale === "bn" ? "প্রস্থান" : "Sign Out"}</span>
         </button>
       </form>
     </div>
@@ -219,23 +220,38 @@ export function AdminShell({
                   <List size={20} weight="bold" aria-hidden="true" />
                 </button>
 
-                <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs sm:text-sm">
-                  <Link href="/dashboard/admin" className="truncate text-ink-muted hover:text-ink">
-                    {locale === "bn" ? "অ্যাডমিন" : "Admin"}
-                  </Link>
-                  {currentNav && currentNav.href !== "/dashboard/admin" && (
+                <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm">
+                  {currentNav && currentNav.href === "/dashboard/admin" ? (
+                    <span className="truncate font-heading text-base font-bold text-ink">
+                      {locale === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
+                    </span>
+                  ) : (
                     <>
-                      <CaretRight size={13} className="shrink-0 text-ink-muted" aria-hidden="true" />
-                      <span className="truncate font-semibold text-ink">
-                        {currentNav.label}
-                      </span>
+                      <Link href="/dashboard/admin" className="truncate text-ink-muted hover:text-ink">
+                        {locale === "bn" ? "অ্যাডমিন" : "Admin"}
+                      </Link>
+                      {currentNav && (
+                        <>
+                          <CaretRight size={13} className="shrink-0 text-ink-muted" aria-hidden="true" />
+                          <span className="truncate font-semibold text-ink">
+                            {currentNav.label}
+                          </span>
+                        </>
+                      )}
                     </>
                   )}
                 </nav>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 items-center gap-2.5">
                 <LanguageToggle locale={locale} onToggle={handleLocaleToggle} />
+                <span
+                  aria-label={displayName}
+                  title={displayName}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-sand bg-surface text-moss"
+                >
+                  <UserCircle size={24} weight="duotone" aria-hidden="true" />
+                </span>
               </div>
             </div>
           </header>

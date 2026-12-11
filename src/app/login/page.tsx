@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import {
   Buildings,
+  Envelope,
   HandHeart,
   LockKey,
   MapPin,
@@ -14,9 +15,10 @@ import {
 import { getDictionary, type SupportedLocale } from "@/lib/i18n";
 import { loginAction } from "@/app/actions/auth";
 import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
+import { IconInput, PasswordInput } from "@/components/auth/AuthFields";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { FormField, Input } from "@/components/ui/FormControls";
+import { FormField } from "@/components/ui/FormControls";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -105,7 +107,7 @@ function LoginFormContent() {
       benefits={benefits}
       trustFooter={
         locale === "bn"
-          ? "ঢাকার ৮টি কর্মাঞ্চলে নিরাপদ, যাচাইকৃত ও সম্পূর্ণ বিনামূল্যে পরিচালিত"
+          ? "নিরাপদ, গোপনীয় ও যাচাইকৃত সহায়তা ব্যবস্থার নিশ্চয়তা"
           : "Moderated, privacy-first, and 100% free across 8 Dhaka zones"
       }
     >
@@ -150,10 +152,11 @@ function LoginFormContent() {
           error={fieldErrors.email}
           required
         >
-          <Input
+          <IconInput
             id="login-email"
             type="email"
             autoComplete="email"
+            icon={<Envelope size={18} weight="duotone" />}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             hasError={Boolean(fieldErrors.email)}
@@ -168,14 +171,16 @@ function LoginFormContent() {
           error={fieldErrors.password}
           required
         >
-          <Input
+          <PasswordInput
             id="login-password"
-            type="password"
             autoComplete="current-password"
+            icon={<LockKey size={18} weight="duotone" />}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             hasError={Boolean(fieldErrors.password)}
-            placeholder="••••••••"
+            placeholder={locale === "bn" ? "পাসওয়ার্ড লিখুন" : "Enter password"}
+            showLabel={locale === "bn" ? "দেখুন" : "Show"}
+            hideLabel={locale === "bn" ? "লুকান" : "Hide"}
             required
           />
         </FormField>

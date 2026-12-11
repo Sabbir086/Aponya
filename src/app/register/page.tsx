@@ -7,7 +7,13 @@ import { Suspense } from "react";
 import {
   Buildings,
   CheckCircle,
+  Envelope,
+  HandHeart,
+  LockKey,
+  MapPin,
+  Phone,
   ShieldCheck,
+  User,
   UsersThree,
   WarningCircle,
 } from "@phosphor-icons/react";
@@ -20,9 +26,13 @@ import {
 } from "@/lib/validators/auth";
 import type { HelpCategory, OrgType } from "@/types/database";
 import { AuthSplitLayout } from "@/components/auth/AuthSplitLayout";
+import {
+  IconInput,
+  PasswordInput,
+  RoleDropdown,
+} from "@/components/auth/AuthFields";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { FilterTabs } from "@/components/ui/FilterTabs";
 import { DHAKA_OPERATIONAL_ZONES } from "@/components/ui/DhakaZoneMap";
 import {
   FormField,
@@ -37,13 +47,15 @@ function RegisterFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialRoleParam = searchParams.get("role");
-  const initialRole: PublicRole =
-    initialRoleParam === "volunteer" || initialRoleParam === "organization"
+  const initialRole: PublicRole | "" =
+    initialRoleParam === "citizen" ||
+    initialRoleParam === "volunteer" ||
+    initialRoleParam === "organization"
       ? initialRoleParam
-      : "citizen";
+      : "";
 
   const [locale, setLocale] = React.useState<SupportedLocale>("bn");
-  const [role, setRole] = React.useState<PublicRole>(initialRole);
+  const [role, setRole] = React.useState<PublicRole | "">(initialRole);
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [displayName, setDisplayName] = React.useState("");
@@ -72,6 +84,21 @@ function RegisterFormContent() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!role) {
+      setFieldErrors({
+        role:
+          locale === "bn"
+            ? "অনুগ্রহ করে আপনার ভূমিকা নির্বাচন করুন"
+            : "Please select your account role",
+      });
+      setError(
+        locale === "bn"
+          ? "নিবন্ধন সম্পূর্ণ করতে প্রথমে আপনার ভূমিকা নির্বাচন করুন।"
+          : "Please select your role before submitting."
+      );
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setFieldErrors({});
@@ -139,6 +166,28 @@ function RegisterFormContent() {
           },
         ];
 
+  const roleOptions: Array<{
+    value: PublicRole;
+    label: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      value: "citizen",
+      label: dict.roles.citizen,
+      icon: <UsersThree size={18} weight="duotone" />,
+    },
+    {
+      value: "volunteer",
+      label: dict.roles.volunteer,
+      icon: <HandHeart size={18} weight="duotone" />,
+    },
+    {
+      value: "organization",
+      label: dict.roles.organization,
+      icon: <Buildings size={18} weight="duotone" />,
+    },
+  ];
+
   return (
     <AuthSplitLayout
       activePath="/register"
@@ -158,8 +207,8 @@ function RegisterFormContent() {
       benefits={benefits}
       trustFooter={
         locale === "bn"
-          ? "প্রস্তাব গৃহীত না হওয়া পর্যন্ত ব্যক্তিগত ফোন নম্বর ও ঠিকানা গোপন থাকে"
-          : "Phone numbers and private addresses stay hidden until an offer is accepted"
+          ? "প্রতিটি নিবন্ধন যাচাই করা হয় এবং আপনার তথ্য নিরাপদভাবে সংরক্ষণ করা হয়।"
+          : "Every registration is reviewed and your private contact details are stored securely."
       }
       stickyLeft
     >
@@ -168,38 +217,13 @@ function RegisterFormContent() {
       </Badge>
 
       <h2 className="mt-4 font-heading text-2xl font-bold text-ink">
-        {locale === "bn" ? "আপন্যা অ্যাকাউন্ট তৈরি করুন" : "Create an APONYA Account"}
+        {locale === "bn" ? "আপনার অ্যাকাউন্ট তৈরি করুন" : "Create your APONYA account"}
       </h2>
       <p className="mt-1.5 text-sm text-ink-muted">
         {locale === "bn"
-          ? "আপনার ভূমিকা নির্বাচন করুন। স্বেচ্ছাসেবক ও সংস্থা অ্যাকাউন্ট অ্যাডমিন যাচাইয়ের পর সক্রিয় হবে।"
-          : "Choose your account type. Volunteer and Organization accounts require manual Admin verification."}
+          ? "আপনার ভূমিকা নির্বাচন করুন। প্রয়োজনীয় তথ্য দিয়ে সহজেই Aponya-তে যুক্ত হোন।"
+          : "Select your role and provide the required details to join APONYA."}
       </p>
-
-      <div className="mt-5">
-        <FilterTabs
-          ariaLabel="Account role selection"
-          activeId={role}
-          onChange={(id) => {
-            setRole(id as PublicRole);
-            setError(null);
-            setFieldErrors({});
-          }}
-          items={[
-            { id: "citizen", label: dict.roles.citizen },
-            { id: "volunteer", label: dict.roles.volunteer },
-            { id: "organization", label: dict.roles.organization },
-          ]}
-        />
-      </div>
-
-      {role !== "citizen" && (
-        <div className="mt-4 rounded-xl border border-sand bg-sand-soft/70 px-4 py-3 text-xs text-ink">
-          {locale === "bn"
-            ? "নিরাপত্তার স্বার্থে স্বেচ্ছাসেবক ও সংস্থা অ্যাকাউন্ট অ্যাডমিন কর্তৃক ম্যানুয়ালি যাচাই হওয়ার আগ পর্যন্ত 'অপেক্ষমাণ' অবস্থায় থাকবে।"
-            : "For community safety, Volunteer and Organization accounts remain pending until manually verified by an Admin."}
-        </div>
-      )}
 
       {error && (
         <div
@@ -211,7 +235,42 @@ function RegisterFormContent() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
+      <form onSubmit={handleSubmit} noValidate className="mt-5 flex flex-col gap-4">
+        <FormField
+          id="reg-role"
+          label={locale === "bn" ? "আপনার ভূমিকা নির্বাচন করুন" : "Select your role"}
+          error={fieldErrors.role}
+          required
+        >
+          <RoleDropdown
+            id="reg-role"
+            value={role}
+            placeholder={
+              locale === "bn" ? "ভূমিকা নির্বাচন করুন" : "Select role"
+            }
+            placeholderIcon={<UsersThree size={18} weight="duotone" />}
+            options={roleOptions}
+            hasError={Boolean(fieldErrors.role)}
+            onChange={(nextRole) => {
+              setRole(nextRole);
+              setError(null);
+              setFieldErrors((prev) => {
+                const copy = { ...prev };
+                delete copy.role;
+                return copy;
+              });
+            }}
+          />
+        </FormField>
+
+        {(role === "volunteer" || role === "organization") && (
+          <div className="rounded-xl border border-sand bg-sand-soft/70 px-4 py-3 text-xs text-ink">
+            {locale === "bn"
+              ? "নিরাপত্তার স্বার্থে স্বেচ্ছাসেবক ও সংস্থা অ্যাকাউন্ট অ্যাডমিন কর্তৃক ম্যানুয়ালি যাচাই হওয়ার আগ পর্যন্ত 'অপেক্ষমাণ' অবস্থায় থাকবে।"
+              : "For community safety, Volunteer and Organization accounts remain pending until manually verified by an Admin."}
+          </div>
+        )}
+
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField
             id="reg-name"
@@ -227,11 +286,21 @@ function RegisterFormContent() {
             error={fieldErrors.displayName}
             required
           >
-            <Input
+            <IconInput
               id="reg-name"
+              icon={<User size={18} weight="duotone" />}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               hasError={Boolean(fieldErrors.displayName)}
+              placeholder={
+                role === "organization"
+                  ? locale === "bn"
+                    ? "সংস্থার নাম লিখুন"
+                    : "Organization name"
+                  : locale === "bn"
+                  ? "আপনার পূর্ণ নাম"
+                  : "Your full name"
+              }
               required
             />
           </FormField>
@@ -247,9 +316,10 @@ function RegisterFormContent() {
             error={fieldErrors.phone}
             required
           >
-            <Input
+            <IconInput
               id="reg-phone"
               type="tel"
+              icon={<Phone size={18} weight="duotone" />}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               hasError={Boolean(fieldErrors.phone)}
@@ -266,13 +336,15 @@ function RegisterFormContent() {
             error={fieldErrors.email}
             required
           >
-            <Input
+            <IconInput
               id="reg-email"
               type="email"
               autoComplete="email"
+              icon={<Envelope size={18} weight="duotone" />}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               hasError={Boolean(fieldErrors.email)}
+              placeholder="name@example.com"
               required
             />
           </FormField>
@@ -283,13 +355,16 @@ function RegisterFormContent() {
             error={fieldErrors.password}
             required
           >
-            <Input
+            <PasswordInput
               id="reg-password"
-              type="password"
               autoComplete="new-password"
+              icon={<LockKey size={18} weight="duotone" />}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               hasError={Boolean(fieldErrors.password)}
+              placeholder={locale === "bn" ? "পাসওয়ার্ড লিখুন" : "Min 8 characters"}
+              showLabel={locale === "bn" ? "দেখুন" : "Show"}
+              hideLabel={locale === "bn" ? "লুকান" : "Hide"}
               required
             />
           </FormField>
@@ -300,24 +375,33 @@ function RegisterFormContent() {
           label={locale === "bn" ? "ঢাকা কর্মাঞ্চল (৮টি অঞ্চল)" : "Dhaka Operational Zone"}
           hint={
             locale === "bn"
-              ? "আপনার নিকটস্থ অঞ্চলে ম্যাচিং ও স্থানীয় সমন্বয়ের জন্য"
-              : "Used for local coordination and matching"
+              ? "আপনার নিকটস্থ কর্মাঞ্চল নির্বাচন করুন (ঢাকার ৮টি অপারেশনাল জোন)।"
+              : "Select your nearest zone (Dhaka's 8 operational zones)."
           }
           error={fieldErrors.primaryZoneId}
           required
         >
-          <Select
-            id="reg-zone"
-            value={primaryZoneId}
-            onChange={(e) => setPrimaryZoneId(e.target.value)}
-            hasError={Boolean(fieldErrors.primaryZoneId)}
-          >
-            {DHAKA_OPERATIONAL_ZONES.map((z, idx) => (
-              <option key={z.id} value={z.id}>
-                {idx + 1}. {locale === "bn" ? z.name_bn : z.name_en}
-              </option>
-            ))}
-          </Select>
+          <div className="relative flex items-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 text-ink-muted"
+            >
+              <MapPin size={18} weight="duotone" />
+            </span>
+            <Select
+              id="reg-zone"
+              value={primaryZoneId}
+              onChange={(e) => setPrimaryZoneId(e.target.value)}
+              hasError={Boolean(fieldErrors.primaryZoneId)}
+              className="pl-10"
+            >
+              {DHAKA_OPERATIONAL_ZONES.map((z, idx) => (
+                <option key={z.id} value={z.id}>
+                  {idx + 1}. {locale === "bn" ? z.name_bn : z.name_en}
+                </option>
+              ))}
+            </Select>
+          </div>
         </FormField>
 
         <FormField
