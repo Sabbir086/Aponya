@@ -1,0 +1,45 @@
+{
+  "brand": {
+    "name": "APONYA",
+    "tagline": "Connecting communities for coordinated local support"
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Help Board",
+    "zones": "Dhaka 8 Zones",
+    "login": "Sign In",
+    "register": "Register",
+    "dashboard": "Dashboard"
+  },
+  "roles": {
+    "citizen": "Citizen / Help Seeker",
+    "volunteer": "Volunteer",
+    "organization": "Organization",
+    "admin": "Admin"
+  },
+  "orgTypes": {
+    "government": "Government Organization",
+    "ngo": "NGO",
+    "community": "Community Organization"
+  },
+  "categories": {
+    "food_support": "Food Support",
+    "education": "Education",
+    "clothing": "Clothing",
+    "medical_assistance": "Medical Assistance",
+    "emergency_essentials": "Emergency Essentials",
+    "other": "Other"
+  },
+  "urgency": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "critical": "Critical"
+  },
+  "concepts": {
+    "individual_request": "Individual Help Request",
+    "community_need": "Community Need Report",
+    "aid_program": "Organization Aid Program"
+  },
+  "zoneDisclaimer": "These are Aponya operational zones for community coordination only and do not represent official DNCC or DSCC administrative boundaries."
+}

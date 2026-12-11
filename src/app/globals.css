@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette (Warm, Human-Centered Civic) */
+  --bg-canvas: #FFF8EC;
+  --bg-surface: #FFFFFF;
+  --bg-sand: #DCCCAC;
+  --bg-sand-soft: #F5ECDA;
+  --brand-sage: #99AD7A;
+  --brand-moss: #546B41;
+  --brand-moss-hover: #435733;
+
+  /* Accessible Text & Border Tokens */
+  --text-primary: #1F2918;
+  --text-secondary: #4A573E;
+  --border-default: #DCCCAC;
+  --focus-ring: #546B41;
+
+  /* Status Tokens */
+  --status-critical: #B91C1C;
+  --status-critical-bg: #FEE2E2;
+  --status-warning-bg: #FEF3C7;
+  --status-warning-text: #78350F;
+  --status-success-bg: #E6F2E8;
+  --status-success-text: #1E4627;
+
+  /* Radii & Elevation */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --shadow-card: 0 2px 10px -4px rgba(31, 41, 24, 0.06);
+  --shadow-card-hover: 0 10px 26px -8px rgba(31, 41, 24, 0.12);
+  --shadow-panel: 0 18px 40px -12px rgba(31, 41, 24, 0.18);
+
+  /* Motion Tokens (UI_DESIGN_SYSTEM.md §5.1) */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-panel: 280ms;
+  --dur-reveal: 420ms;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-sand: var(--bg-sand);
+  --color-sand-soft: var(--bg-sand-soft);
+  --color-sage: var(--brand-sage);
+  --color-moss: var(--brand-moss);
+  --color-moss-hover: var(--brand-moss-hover);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --font-heading: var(--font-hind-siliguri), var(--font-work-sans), sans-serif;
+  --font-sans: var(--font-noto-bengali), var(--font-work-sans), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-noto-bengali), var(--font-work-sans), sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-hind-siliguri), var(--font-work-sans), sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* 1 & 2. Primary & Secondary Button Hover + Active/Pressed State */
+.aponya-btn {
+  transition:
+    background-color 200ms var(--ease-standard),
+    border-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard),
+    box-shadow 200ms var(--ease-standard),
+    transform 100ms var(--ease-exit);
+}
+
+@media (hover: hover) {
+  .aponya-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+}
+
+.aponya-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* 3. Navigation Link Underline Animation */
+.aponya-nav-link {
+  position: relative;
+}
+
+.aponya-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--brand-moss);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-standard);
+}
+
+.aponya-nav-link:hover::after,
+.aponya-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* 4. Request Card Hover & Focus States */
+.aponya-card-interactive {
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-base) var(--ease-standard),
+    box-shadow var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .aponya-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--brand-sage);
+  }
+}
+
+.aponya-card-interactive:focus-within {
+  border-color: var(--brand-moss);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* 5. Category Icon Micro-Interaction */
+.aponya-icon-box svg {
+  transition: transform 180ms var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .group:hover .aponya-icon-box svg {
+    transform: scale(1.08);
+  }
+}
+
+/* 6. Interactive SVG Dhaka Zone Hover & Selection */
+.aponya-zone-shape {
+  transition:
+    fill 200ms var(--ease-standard),
+    stroke 200ms var(--ease-standard),
+    opacity 200ms var(--ease-standard);
+}
+
+/* 7. Filter Tab Transitions */
+.aponya-tab {
+  transition:
+    background-color 180ms var(--ease-standard),
+    color 180ms var(--ease-standard),
+    border-color 180ms var(--ease-standard);
+}
+
+/* 8. Modal & Drawer Entrance / Exit */
+@keyframes aponya-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aponya-modal-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes aponya-drawer-in {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.aponya-backdrop-enter {
+  animation: aponya-fade-in 260ms var(--ease-standard) both;
+}
+
+.aponya-modal-enter {
+  animation: aponya-modal-in 260ms var(--ease-standard) both;
+}
+
+.aponya-drawer-enter {
+  animation: aponya-drawer-in 260ms var(--ease-standard) both;
+}
+
+/* 9. Toast Notification Animation */
+@keyframes aponya-toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.aponya-toast-enter {
+  animation: aponya-toast-in 240ms var(--ease-standard) both;
+}
+
+/* 10. Skeleton Loading Shimmer */
+@keyframes aponya-shimmer {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+
+.aponya-skeleton {
+  background-color: var(--bg-sand-soft);
+  animation: aponya-shimmer 1400ms linear infinite;
+}
+
+/* 11. Hero Illustration Subtle Ambient Motion */
+@keyframes aponya-hero-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+.aponya-hero-ambient {
+  animation: aponya-hero-float 6000ms ease-in-out infinite alternate;
+}
+
+/* 12. Staggered Section / Card Reveal */
+.aponya-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-standard),
+    transform var(--dur-reveal) var(--ease-standard);
+}
+
+.aponya-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Global Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aponya-btn:not(:disabled):hover,
+  .aponya-btn:not(:disabled):active,
+  .aponya-card-interactive:hover,
+  .group:hover .aponya-icon-box svg {
+    transform: none !important;
+  }
+  .aponya-nav-link::after {
+    transform: none;
+    opacity: 0;
+    transition: opacity 1ms linear;
+  }
+  .aponya-nav-link:hover::after,
+  .aponya-nav-link[data-active="true"]::after {
+    opacity: 1;
+  }
+  .aponya-skeleton,
+  .aponya-hero-ambient,
+  .aponya-backdrop-enter,
+  .aponya-modal-enter,
+  .aponya-drawer-enter,
+  .aponya-toast-enter {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .aponya-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
