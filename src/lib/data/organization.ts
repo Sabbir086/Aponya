@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -95,7 +96,7 @@ export interface OrgPledgeRow {
   } | null;
 }
 
-export async function requireVerifiedOrgContext() {
+export const requireVerifiedOrgContext = cache(async function requireVerifiedOrgContext() {
   const supabase = await createClient();
   const { user, profile: initialProfile } = await getCurrentUserProfile(supabase);
 
@@ -146,7 +147,7 @@ export async function requireVerifiedOrgContext() {
     orgProfile,
     locale,
   };
-}
+});
 
 export async function getOrgOverviewData() {
   const { supabase, user, profile, orgProfile, locale } =

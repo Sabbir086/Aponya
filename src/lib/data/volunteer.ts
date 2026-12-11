@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -74,7 +75,7 @@ export interface VolunteerOfferRow {
   } | null;
 }
 
-export async function requireVerifiedVolunteerContext() {
+export const requireVerifiedVolunteerContext = cache(async function requireVerifiedVolunteerContext() {
   const supabase = await createClient();
   const { user, profile: initialProfile } = await getCurrentUserProfile(supabase);
 
@@ -159,7 +160,7 @@ export async function requireVerifiedVolunteerContext() {
     adjacencyMap,
     locale,
   };
-}
+});
 
 async function attachRequesterContacts(
   supabase: Awaited<ReturnType<typeof createClient>>,

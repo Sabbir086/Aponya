@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -66,7 +67,7 @@ export async function getRequestLocale(
   return profileLang === "en" ? "en" : "bn";
 }
 
-export async function requireCitizenContext() {
+export const requireCitizenContext = cache(async function requireCitizenContext() {
   const supabase = await createClient();
   const { user, profile: initialProfile } = await getCurrentUserProfile(supabase);
 
@@ -91,7 +92,7 @@ export async function requireCitizenContext() {
   const locale = await getRequestLocale(profile.preferred_lang);
 
   return { supabase, user, profile: profile as UserProfile, locale };
-}
+});
 
 export async function getCitizenOverviewData() {
   const { supabase, user, profile, locale } = await requireCitizenContext();
